@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Predators to Monsters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="game">
+    <canvas id="world" width="960" height="600" aria-label="Gallery view"></canvas>
+
+    <!-- In-game overlays -->
+    <div id="hud" hidden>
+      <div id="roomName" class="pill"></div>
+      <button id="tracker" class="pill small" title="Show map"></button>
+      <div id="minimap" hidden>
+        <div class="mroom r2" data-room="room2"></div>
+        <div class="mroom r1" data-room="room1"></div>
+        <div class="mroom r3" data-room="room3"></div>
+        <div class="mroom lobby" data-room="lobby"></div>
+        <div id="miniDots"></div>
+      </div>
+      <div id="doorLabels"></div>
+      <div id="prompt" class="prompt" hidden><span class="key">E</span> <span id="promptText">INSPECT</span></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </div>
+    <div id="wallText" hidden>
+      <h1 id="wallTitle"></h1>
+      <p id="wallBody"></p>
+    </div>
+
+    <!-- Screens -->
+    <section id="title" class="screen">
+      <h1 id="titleText"></h1>
+      <p id="subtitleText" class="sub"></p>
+      <button id="startBtn" class="btn">START</button>
+      <p class="hint-line">Press Enter to start</p>
+    </section>
+
+    <section id="select" class="screen" hidden>
+      <h2>CHOOSE YOUR CHARACTER</h2>
+      <div class="cards">
+        <button class="card" data-char="dan"><canvas width="160" height="280"></canvas><span class="cname">DAN</span></button>
+        <button class="card" data-char="matt"><canvas width="160" height="280"></canvas><span class="cname">MATT</span></button>
+      </div>
+      <button id="playBtn" class="btn">PLAY AS DAN</button>
+      <p class="hint-line">Click to choose</p>
+    </section>
+
+    <section id="howto" class="screen" hidden>
+      <h2>HOW TO PLAY</h2>
+      <ul class="howto">
+        <li><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> or arrow keys to walk</li>
+        <li>Walk through a doorway to change rooms</li>
+        <li>Hover over an object to read its label, click it to look closer</li>
+      </ul>
+      <button id="beginBtn" class="btn red">BEGIN</button>
+    </section>
+
+    <section id="loading" class="screen" hidden>
+      <h2>LOADING</h2>
+      <div class="bar"><div id="barFill"></div></div>
+    </section>
+
+    <section id="closeup" class="screen dark" hidden>
+      <div id="cuPhoto" class="cu-photo"></div>
+      <div class="cu-text">
+        <div id="cuTomb" class="panel cu-tomb"></div>
+        <div id="cuDesc" class="panel cu-desc"></div>
+      </div>
+      <button id="cuBack" class="btn red cu-back">BACK TO ROOM (ESC)</button>
+    </section>
+
+
+    <section id="missed" class="screen dark" hidden>
+      <h2>LEAVING ALREADY?</h2>
+      <p id="missedText"></p>
+      <ul id="missedList"></ul>
+      <div class="row">
+        <button id="goBackBtn" class="btn">GO BACK</button>
+        <button id="finishBtn" class="btn red">FINISH ANYWAY</button>
+      </div>
+    </section>
+
+    <section id="end" class="screen" hidden>
+      <h2>THANK YOU FOR VISITING</h2>
+      <p id="endTitle" class="sub"></p>
+      <p id="endCount"></p>
+      <div class="row">
+        <button id="againBtn" class="btn red">PLAY AGAIN</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/room-art.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
